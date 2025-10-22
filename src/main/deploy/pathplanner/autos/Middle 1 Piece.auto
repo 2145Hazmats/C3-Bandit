@@ -1,0 +1,31 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Middle 1 Piece Preload"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ShootFish"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "StopShootFish"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": "Middle Autos",
+  "choreoAuto": false
+}

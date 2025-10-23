@@ -32,7 +32,8 @@ public final class Constants {
   }
 
   public static class KitbotAdditionConstants {
-    public static final double KitMotorSpeed = -0.5;
+    public static final double KitMotorSpeed = -0.6;
+    public static final double KitReverseSpeed = 0.5;
     public static final double KitMotorDefaultSpeed = 0;
   }
 

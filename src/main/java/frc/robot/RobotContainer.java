@@ -108,7 +108,7 @@ public class RobotContainer {
   
       /* Operator Controls */
       P2controller.a().whileTrue(m_kit.FishFryBurger(Constants.KitbotAdditionConstants.KitMotorSpeed));
-      P1controller.a().whileTrue(m_kit.FishFryBurger(Constants.KitbotAdditionConstants.KitMotorSpeed));
+      P2controller.y().whileTrue(m_kit.FishFryBurger(Constants.KitbotAdditionConstants.KitReverseSpeed));
       // Sets the speed of the shooter motors and starts intake/feed motor
       // When the button is released, the arm goes to idle position and the m_box default command is ran
       // P2controller.leftTrigger().whileTrue(

@@ -11,10 +11,12 @@ import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
+import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.ConditionalCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
@@ -41,6 +43,7 @@ public class RobotContainer {
     private final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
     private final KitbotAddition m_kit = new KitbotAddition();
+
     // We need to initialize an object of the camera subsystem, we don't have to use it
     //private CameraSubsystem m_CameraSubsystem = new CameraSubsystem(drivetrain);
 
@@ -67,23 +70,19 @@ public class RobotContainer {
 
         // Note that X is defined as forward according to WPILib convention,
         // and Y is defined as to the left according to WPILib convention.
-        drivetrain.setDefaultCommand(
-            drivetrain.applyRequest(() ->
-                drive.withVelocityX(P1controller.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
-                    .withVelocityY(P1controller.getLeftX() * MaxSpeed) // Drive left with negative X (left)
-                    .withRotationalRate(-P1controller.getRightX() * MaxAngularRate) // Drive counterclockwise with negative X (left)
-                    //.withCenterOfRotation(Translation2d) // FOUND THIS. WILL BE USEFUL FOR DEFENCE SWERVE oR MAYBE SPINNING AROUND AN OBJECT
-            )
-        );
+        drivetrain.setDefaultCommand(drivetrain.applyRequest(() ->
+        drive.withVelocityX(-P1controller.getLeftY() * MaxSpeed*Constants.OperatorConstants.kMidModeSpeed) // Drive forward with negative Y (forward)
+            .withVelocityY(-P1controller.getLeftX() * MaxSpeed*Constants.OperatorConstants.kMidModeSpeed) // Drive left with negative X (left)
+            .withRotationalRate(-P1controller.getRightX() * MaxAngularRate*Constants.OperatorConstants.kMidModeSpeed)));
 
         // Resets the gyro
-        P1controller.back().onTrue(Commands.runOnce(() -> drivetrain.ResetGyro(), drivetrain));
+        //P1controller.back().onTrue(Commands.runOnce(() -> drivetrain.ResetGyro(), drivetrain));
 
 
       // Medium speed
       P1controller.rightTrigger().whileTrue(drivetrain.applyRequest(() ->
-      drive.withVelocityX(P1controller.getLeftY() * MaxSpeed*Constants.OperatorConstants.kMidModeSpeed) // Drive forward with negative Y (forward)
-          .withVelocityY(P1controller.getLeftX() * MaxSpeed*Constants.OperatorConstants.kMidModeSpeed) // Drive left with negative X (left)
+      drive.withVelocityX(-P1controller.getLeftY() * MaxSpeed*Constants.OperatorConstants.kMidModeSpeed) // Drive forward with negative Y (forward)
+          .withVelocityY(-P1controller.getLeftX() * MaxSpeed*Constants.OperatorConstants.kMidModeSpeed) // Drive left with negative X (left)
           .withRotationalRate(-P1controller.getRightX() * MaxAngularRate*Constants.OperatorConstants.kMidModeSpeed) // Drive counterclockwise with negative X (left)
           //.withCenterOfRotation(Translation2d) // FOUND THIS. WILL BE USEFUL FOR DEFENCE SWERVE oR MAYBE SPINNING AROUND AN OBJECT
   )
@@ -91,8 +90,8 @@ public class RobotContainer {
     
       // Slow speed
        P1controller.leftTrigger().whileTrue(drivetrain.applyRequest(() ->
-       drive.withVelocityX(P1controller.getLeftY() * MaxSpeed*Constants.OperatorConstants.kSlowModeSpeed) // Drive forward with negative Y (forward)
-           .withVelocityY(P1controller.getLeftX() * MaxSpeed*Constants.OperatorConstants.kSlowModeSpeed) // Drive left with negative X (left)
+       drive.withVelocityX(-P1controller.getLeftY() * MaxSpeed*Constants.OperatorConstants.kSlowModeSpeed) // Drive forward with negative Y (forward)
+           .withVelocityY(-P1controller.getLeftX() * MaxSpeed*Constants.OperatorConstants.kSlowModeSpeed) // Drive left with negative X (left)
            .withRotationalRate(-P1controller.getRightX() * MaxAngularRate*Constants.OperatorConstants.kSlowModeSpeed) // Drive counterclockwise with negative X (left)
            //.withCenterOfRotation(Translation2d) // FOUND THIS. WILL BE USEFUL FOR DEFENCE SWERVE oR MAYBE SPINNING AROUND AN OBJECT
    )

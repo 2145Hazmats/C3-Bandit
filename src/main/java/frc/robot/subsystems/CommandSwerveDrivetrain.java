@@ -81,6 +81,10 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         configureAutoBuilder();
     }
 
+    public void ResetGyro() {
+        m_gyro.setYaw(0);
+    }
+
     /**
      * Returns a command that applies the specified control request to this swerve drivetrain.
      *
@@ -212,7 +216,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
     public boolean isAllianceBlue() {
         return DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red;
     }
-
+    
    
 
     

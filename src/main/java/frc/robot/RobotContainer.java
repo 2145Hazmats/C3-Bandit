@@ -76,14 +76,9 @@ public class RobotContainer {
             )
         );
 
-          // Resets the gyro
-   // Resets the gyro
-//    P1controller.back().onTrue(
-//     Commands.runOnce(
-//         () -> drivetrain.seedFieldCentric(),
-//         drivetrain
-//     )
-// );
+        // Resets the gyro
+        P1controller.back().onTrue(Commands.runOnce(() -> drivetrain.ResetGyro(), drivetrain));
+
 
       // Medium speed
       P1controller.rightTrigger().whileTrue(drivetrain.applyRequest(() ->
@@ -102,8 +97,6 @@ public class RobotContainer {
            //.withCenterOfRotation(Translation2d) // FOUND THIS. WILL BE USEFUL FOR DEFENCE SWERVE oR MAYBE SPINNING AROUND AN OBJECT
    )
        );
-  
-    //    P1controller.a().onTrue(gyro)
   
   
       /* Operator Controls */
